@@ -30,8 +30,8 @@ to 1 cm, and the arm returns to its home pose, between the history and the repai
 This gives every policy the same evidence but does not test memory of a
 policy's own actions.
 
-**`control` is not a perfect control.** It uses different
-wording from the history suites, so a gap between them can reflect language
+**`control` is not a perfect control.** Its instructions are worded differently
+from those in the history suites, so a gap between them can reflect language
 understanding as well as memory and reasoning.
 
 **Few templates in `chain`.** Exhaustive search found 36 abstract designs for
