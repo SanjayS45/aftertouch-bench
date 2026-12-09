@@ -25,6 +25,8 @@ BIN_HEIGHT = 0.035
 ARM_HOME = np.array([0.0, -0.35, 0.0, -2.35, 0.0, 2.0, 0.7853])
 GRIPPER_OPEN, GRIPPER_CLOSED = 255.0, 0.0
 CAMERA_POS = [1.22, 0.11, 0.80]
+CAMERA_TARGET = [0.47, 0.11, 0.02]
+CAMERA_FOVY = 44
 IMAGE_SIZE = 256
 CAMERAS = ("agentview", "wrist")
 
@@ -52,13 +54,13 @@ def _add_static(spec):
         world.add_geom(name=name, type=box, size=size, pos=pos, rgba=grey)
 
 
-def _look_at(pos, target):
-    """Camera x and y axes for a camera at pos looking at target, z up."""
-    back = np.subtract(pos, target).astype(float)
+def camera_axes():
+    """Right, up and backward axes of the fixed agentview camera."""
+    back = np.subtract(CAMERA_POS, CAMERA_TARGET).astype(float)
     back /= np.linalg.norm(back)
     right = np.cross([0, 0, 1], back)
     right /= np.linalg.norm(right)
-    return np.concatenate([right, np.cross(back, right)])
+    return right, np.cross(back, right), back
 
 
 @lru_cache(maxsize=1)
@@ -80,9 +82,9 @@ def _compiled():
             body.gravcomp = 1
     _add_static(spec)
 
-    cam = spec.worldbody.add_camera(name="agentview", pos=CAMERA_POS, fovy=44)
+    cam = spec.worldbody.add_camera(name="agentview", pos=CAMERA_POS, fovy=CAMERA_FOVY)
     cam.alt.type = mujoco.mjtOrientation.mjORIENTATION_XYAXES
-    cam.alt.xyaxes = _look_at(CAMERA_POS, [0.47, 0.11, 0.02])
+    cam.alt.xyaxes = np.concatenate(camera_axes()[:2])
 
     hand = spec.body("hand")
     hand.add_site(name="tcp", pos=[0, 0, 0.1034], size=[0.002] * 3, rgba=[0, 0, 0, 0])
