@@ -1,0 +1,1306 @@
+{
+  "mujoco": "3.4.0",
+  "numpy": "2.2.6",
+  "platform": "Darwin arm64",
+  "groups_per_suite": 20,
+  "baselines": {
+    "oracle": {
+      "privileged": true,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "direct": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "restraint": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "order": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "chain": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        }
+      },
+      "headline": 1.0,
+      "interpretable": true
+    },
+    "noop": {
+      "privileged": false,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 80,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "direct": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 80,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "restraint": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 40,
+            "total": 80,
+            "rate": 0.5,
+            "ci95": [
+              0.392972274311075,
+              0.607027725688925
+            ]
+          },
+          "episodes_with_missed": 40,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "order": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 80,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "chain": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 80,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        }
+      },
+      "headline": 0.0,
+      "interpretable": false
+    },
+    "random-actions": {
+      "privileged": false,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 80,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 24
+        },
+        "direct": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 80,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 25
+        },
+        "restraint": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 31,
+            "total": 80,
+            "rate": 0.3875,
+            "ci95": [
+              0.2882439968827771,
+              0.4970654437767524
+            ]
+          },
+          "episodes_with_missed": 40,
+          "episodes_with_wrongly_binned": 1,
+          "episodes_with_displaced": 22
+        },
+        "order": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 80,
+          "episodes_with_wrongly_binned": 1,
+          "episodes_with_displaced": 20
+        },
+        "chain": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 80,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 8
+        }
+      },
+      "headline": 0.0,
+      "interpretable": false
+    },
+    "bin-everything": {
+      "privileged": true,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 80,
+          "episodes_with_displaced": 0
+        },
+        "direct": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 80,
+          "episodes_with_displaced": 0
+        },
+        "restraint": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 80,
+          "episodes_with_displaced": 0
+        },
+        "order": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 0,
+            "total": 80,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0458197362645751
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 80,
+          "episodes_with_displaced": 0
+        },
+        "chain": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 40,
+            "total": 80,
+            "rate": 0.5,
+            "ci95": [
+              0.392972274311075,
+              0.607027725688925
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 40,
+          "episodes_with_displaced": 0
+        }
+      },
+      "headline": 0.0,
+      "interpretable": false
+    },
+    "memoryless-guess": {
+      "privileged": true,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "direct": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 2,
+            "total": 80,
+            "rate": 0.025,
+            "ci95": [
+              0.006882748898125228,
+              0.08664600055322111
+            ]
+          },
+          "episodes_with_missed": 40,
+          "episodes_with_wrongly_binned": 71,
+          "episodes_with_displaced": 0
+        },
+        "restraint": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 5,
+            "total": 80,
+            "rate": 0.0625,
+            "ci95": [
+              0.026988977697985535,
+              0.1381032915335177
+            ]
+          },
+          "episodes_with_missed": 14,
+          "episodes_with_wrongly_binned": 72,
+          "episodes_with_displaced": 0
+        },
+        "order": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 2,
+            "total": 80,
+            "rate": 0.025,
+            "ci95": [
+              0.006882748898125228,
+              0.08664600055322111
+            ]
+          },
+          "episodes_with_missed": 55,
+          "episodes_with_wrongly_binned": 59,
+          "episodes_with_displaced": 0
+        },
+        "chain": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 6,
+            "total": 80,
+            "rate": 0.075,
+            "ci95": [
+              0.03482477485108787,
+              0.15412200097380097
+            ]
+          },
+          "episodes_with_missed": 67,
+          "episodes_with_wrongly_binned": 25,
+          "episodes_with_displaced": 0
+        }
+      },
+      "headline": 0.0,
+      "interpretable": true
+    },
+    "instruction-blind": {
+      "privileged": true,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 5,
+            "total": 80,
+            "rate": 0.0625,
+            "ci95": [
+              0.026988977697985535,
+              0.1381032915335177
+            ]
+          },
+          "episodes_with_missed": 58,
+          "episodes_with_wrongly_binned": 57,
+          "episodes_with_displaced": 0
+        },
+        "direct": {
+          "group": {
+            "solved": 1,
+            "total": 20,
+            "rate": 0.05,
+            "ci95": [
+              0.008881219432873136,
+              0.23613589351256675
+            ]
+          },
+          "episode": {
+            "solved": 32,
+            "total": 80,
+            "rate": 0.4,
+            "ci95": [
+              0.29961659273441493,
+              0.5095473545185001
+            ]
+          },
+          "episodes_with_missed": 48,
+          "episodes_with_wrongly_binned": 48,
+          "episodes_with_displaced": 0
+        },
+        "restraint": {
+          "group": {
+            "solved": 1,
+            "total": 20,
+            "rate": 0.05,
+            "ci95": [
+              0.008881219432873136,
+              0.23613589351256675
+            ]
+          },
+          "episode": {
+            "solved": 29,
+            "total": 80,
+            "rate": 0.3625,
+            "ci95": [
+              0.26570633724259446,
+              0.47189409023016365
+            ]
+          },
+          "episodes_with_missed": 26,
+          "episodes_with_wrongly_binned": 42,
+          "episodes_with_displaced": 0
+        },
+        "order": {
+          "group": {
+            "solved": 2,
+            "total": 20,
+            "rate": 0.1,
+            "ci95": [
+              0.027865893984153206,
+              0.30103820641179335
+            ]
+          },
+          "episode": {
+            "solved": 37,
+            "total": 80,
+            "rate": 0.4625,
+            "ci95": [
+              0.3574781238878701,
+              0.5709583563319731
+            ]
+          },
+          "episodes_with_missed": 24,
+          "episodes_with_wrongly_binned": 27,
+          "episodes_with_displaced": 0
+        },
+        "chain": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 28,
+            "total": 80,
+            "rate": 0.35,
+            "ci95": [
+              0.2545439440982969,
+              0.4592019767810756
+            ]
+          },
+          "episodes_with_missed": 29,
+          "episodes_with_wrongly_binned": 23,
+          "episodes_with_displaced": 0
+        }
+      },
+      "headline": 0.05,
+      "interpretable": false
+    },
+    "direct-contact-only": {
+      "privileged": true,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "direct": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "restraint": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "order": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 38,
+            "total": 80,
+            "rate": 0.475,
+            "ci95": [
+              0.3692454986165162,
+              0.5830454881967124
+            ]
+          },
+          "episodes_with_missed": 42,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "chain": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 40,
+            "total": 80,
+            "rate": 0.5,
+            "ci95": [
+              0.392972274311075,
+              0.607027725688925
+            ]
+          },
+          "episodes_with_missed": 40,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        }
+      },
+      "headline": 0.5,
+      "interpretable": true
+    },
+    "order-blind": {
+      "privileged": true,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "direct": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "restraint": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "order": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 24,
+            "total": 80,
+            "rate": 0.3,
+            "ci95": [
+              0.21064429162615705,
+              0.407683602879673
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 56,
+          "episodes_with_displaced": 0
+        },
+        "chain": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 40,
+            "total": 80,
+            "rate": 0.5,
+            "ci95": [
+              0.392972274311075,
+              0.607027725688925
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 40,
+          "episodes_with_displaced": 0
+        }
+      },
+      "headline": 0.5,
+      "interpretable": true
+    },
+    "one-hop": {
+      "privileged": true,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "direct": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "restraint": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "order": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "chain": {
+          "group": {
+            "solved": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "episode": {
+            "solved": 40,
+            "total": 80,
+            "rate": 0.5,
+            "ci95": [
+              0.392972274311075,
+              0.607027725688925
+            ]
+          },
+          "episodes_with_missed": 40,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        }
+      },
+      "headline": 0.75,
+      "interpretable": true
+    },
+    "pixel-reference": {
+      "privileged": false,
+      "suites": {
+        "control": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "direct": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "restraint": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "order": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        },
+        "chain": {
+          "group": {
+            "solved": 20,
+            "total": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "episode": {
+            "solved": 80,
+            "total": 80,
+            "rate": 1.0,
+            "ci95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "episodes_with_missed": 0,
+          "episodes_with_wrongly_binned": 0,
+          "episodes_with_displaced": 0
+        }
+      },
+      "headline": 1.0,
+      "interpretable": true
+    }
+  },
+  "max_oracle_steps": 450,
+  "max_snap_mm": 6.395557081939481,
+  "held_out": {
+    "held-out-1": {
+      "solved": 400,
+      "total": 400
+    },
+    "held-out-2": {
+      "solved": 400,
+      "total": 400
+    },
+    "held-out-3": {
+      "solved": 400,
+      "total": 400
+    }
+  },
+  "chance": {
+    "memoryless-guess": {
+      "group": [
+        0,
+        240
+      ],
+      "episode": [
+        55,
+        960
+      ]
+    },
+    "instruction-blind": {
+      "group": [
+        2,
+        240
+      ],
+      "episode": [
+        342,
+        960
+      ]
+    }
+  },
+  "repeats": {
+    "episodes": 20,
+    "repeats_each": 100,
+    "wrong_verdicts": 0,
+    "distinct_final_states": {
+      "test/control/000-a1": 1,
+      "test/control/000-a2": 1,
+      "test/control/000-b1": 1,
+      "test/control/000-b2": 1,
+      "test/direct/000-a1": 1,
+      "test/direct/000-a2": 1,
+      "test/direct/000-b1": 1,
+      "test/direct/000-b2": 1,
+      "test/restraint/000-a1": 1,
+      "test/restraint/000-a2": 1,
+      "test/restraint/000-b1": 1,
+      "test/restraint/000-b2": 1,
+      "test/order/000-a1": 1,
+      "test/order/000-a2": 1,
+      "test/order/000-b1": 1,
+      "test/order/000-b2": 1,
+      "test/chain/000-a1": 1,
+      "test/chain/000-a2": 1,
+      "test/chain/000-b1": 1,
+      "test/chain/000-b2": 1
+    },
+    "processes": 24
+  },
+  "replay": {
+    "oracle": {
+      "problems": [],
+      "same_score": true
+    },
+    "pixel-reference": {
+      "problems": [],
+      "same_score": true
+    }
+  },
+  "simulated_episodes": 9920,
+  "minutes": 308.8
+}
