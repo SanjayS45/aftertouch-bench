@@ -36,27 +36,57 @@ An episode succeeds if, after the repair budget and a settling period:
 - no other item is in the bin; and
 - every other item is within 5 cm of where it was at the reveal.
 
-## History twins
+## Groups of four
 
-Episodes come in pairs. Twins have the same objects, layout, final state and
-instruction, down to identical pixels at the reveal. Only the history differs,
-and the sets of contaminated items differ.
+Episodes come in groups that cross two histories with two instructions:
 
-A deterministic policy that ignores the history does the same thing in both
-twins, so it can solve at most one. The headline metric is **twin success**:
-the fraction of pairs where both episodes succeed. For a memoryless policy that
-randomises independently, twin success is at most p(1 - p) <= 25% per pair.
+| | Instruction 1 | Instruction 2 |
+|---|---|---|
+| **History a** | a1 | a2 |
+| **History b** | b1 | b2 |
+
+All four share the same objects and layout, and at the reveal their images and
+proprioception are identical. In the history suites, changing the history
+changes the correct answer, and so does changing the instruction.
+
+The headline metric is **group success**: the fraction of groups where all four
+episodes succeed, averaged over the four history suites. It follows that:
+
+- a deterministic policy that ignores the history acts the same in a1 and b1,
+  so it solves at most one of them and no group;
+- a deterministic policy that ignores the instruction acts the same in a1 and
+  a2, so it also solves no group;
+- if such a policy randomises independently in each episode, it solves a
+  column (or row) with probability at most p(1 - p) <= 1/4, so a group with
+  probability at most 1/16.
+
+Per-episode success is reported too, but it is not the headline, because a
+policy can reach 50% on some suites while ignoring the history.
 
 ## Suites
 
-| Suite | What separates the twins | Needs history |
+| Suite | What separates the two histories | Needs history |
 |---|---|---|
-| `control` | The instruction names the items directly; twins name different items | No |
-| `direct` | Which item touched the bad pad | Yes |
-| `restraint` | Whether anything touched the bad pad at all | Yes |
+| `control` | Nothing that matters; the instruction names the items | No |
+| `direct` | Which item touched which pad | Yes |
+| `restraint` | Whether anything touched the named pad at all | Yes |
 | `order` | The same contacts in a different order, one hop | Yes |
-| `chain` | The same contacts in a different order, two hops | Yes |
+| `chain` | The same contacts in a different order, more than one hop | Yes |
 
-`control` measures whether the policy can do the pick-and-place at all. A
-policy that fails `control` has not been shown to fail at memory or reasoning,
-so history-suite scores must always be reported next to it.
+`order` and `chain` histories come from an exhaustive search
+(`scripts/find_templates.py`) for designs where following only direct contact
+fails and ignoring order fails. In `chain`, stopping after one hop fails too.
+
+`control` measures whether the policy can follow a direct instruction and do
+the pick-and-place. A policy that fails `control` has not been shown to fail at
+memory or reasoning, so history-suite scores must always be reported next to it.
+
+## Fixed quantities
+
+| Quantity | Value |
+|---|---|
+| Test split | 5 suites x 20 groups x 4 = 400 episodes |
+| Control rate | 20 Hz |
+| History frames | 5 Hz |
+| Repair budget | 800 steps (40 s) |
+| Settling time | 1 s with the last command held |

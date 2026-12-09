@@ -56,12 +56,12 @@ The server has no authentication. Keep it on localhost or use an SSH tunnel.
 
 ## Rules for a comparable result
 
-1. Run the full `test` split: 5 suites, 20 pairs each, 200 episodes.
+1. Run the full `test` split: 5 suites, 20 groups each, 400 episodes.
 2. Train and tune on the `train` split only. `aftertouch demos` exports
    demonstrations from it and refuses to export test episodes.
 3. Use only `observe` and `act` inputs. Set `privileged = True` if the policy
    reads anything else.
-4. Report `control` next to the history suites. Below 50% twin success on
+4. Report `control` next to the history suites. Below 50% group success on
    `control`, the history scores are not evidence about memory.
 5. Say whether the model was fine-tuned on AfterTouch demonstrations, and on
    how many. Zero-shot and fine-tuned results are separate categories.

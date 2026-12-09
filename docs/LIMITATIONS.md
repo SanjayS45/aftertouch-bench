@@ -23,13 +23,17 @@ robustness to clutter, new objects, new wording or real cameras.
 **Contamination is simplified.** Any touch transfers it fully, and the gripper
 never carries it. This keeps the answer unambiguous but is not a hygiene model.
 
-**The reveal tidies the scene.** To make twins identical, items are moved by up
+**The reveal tidies the scene.** To make a group identical, items are moved by up
 to 1 cm, and the arm returns to its home pose, between the history and the repair.
 
 **The history is watched, not performed.** The policy observes a scripted arm.
 This gives every policy the same evidence but does not test memory of a
 policy's own actions.
 
-**Some information is outside the control suite.** `control` uses different
+**`control` is not a perfect control.** It uses different
 wording from the history suites, so a gap between them can reflect language
 understanding as well as memory and reasoning.
+
+**Few templates in `chain`.** Exhaustive search found 36 abstract designs for
+`chain`. Colours, positions and roles vary, but a policy trained on many
+demonstrations could learn the designs. The `train` and `test` splits share them.
