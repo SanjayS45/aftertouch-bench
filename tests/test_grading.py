@@ -2,13 +2,13 @@
 import mujoco
 import pytest
 
-from aftertouch.episodes import make_pair
+from aftertouch.episodes import make_group
 from aftertouch.scene import BIN_CENTER
 
 
 @pytest.fixture
 def ready(blind_env):
-    blind_env.reset(make_pair("direct", 0)[0])
+    blind_env.reset(make_group("direct", 0)[0])
     for _ in blind_env.history():
         pass
     blind_env.reveal()

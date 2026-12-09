@@ -12,7 +12,7 @@ from .scene import (ARM_HOME, CAMERAS, GRIPPER_OPEN, IMAGE_SIZE, ITEM_HALF, N_IT
 
 REPAIR_STEPS = 800  # 40 s, the same for every episode
 SETTLE_STEPS = 20
-MAX_SNAP = 0.010  # metres the reveal may move an item to make twins identical
+MAX_SNAP = 0.010  # metres the reveal may move an item to make a group identical
 HISTORY_FRAME_EVERY = 4  # the policy sees the history at 5 Hz
 STATE = mujoco.mjtState.mjSTATE_INTEGRATION
 
@@ -140,7 +140,7 @@ class AfterTouchEnv:
         """Restore the canonical scene and give the policy its instruction."""
         assert self.phase == "reveal", "consume history first"
         self.targets = self._truth()
-        # How far the history left the scene from the state twins share.
+        # How far the history left the scene from the state its group shares.
         self.snap_distance = float(np.linalg.norm(
             self.item_positions() - self.start_positions, axis=1).max())
         if self.snap_distance > MAX_SNAP:

@@ -6,14 +6,15 @@ from aftertouch.scoring import score, wilson
 PASS, FAIL = Grade(True, (), (), (), (), ()), Grade(False, (0,), (), (0,), (), ())
 
 
-def test_one_twin_is_not_enough():
-    s = score({("direct", 0, 0): PASS, ("direct", 0, 1): FAIL})["suites"]["direct"]
-    assert s["episode"]["rate"] == 0.5 and s["twin"]["rate"] == 0
+def test_three_of_four_is_not_enough():
+    s = score({("direct", 0, h, r): FAIL if h and r else PASS for h in (0, 1) for r in (0, 1)})
+    s = s["suites"]["direct"]
+    assert s["episode"]["rate"] == 0.75 and s["group"]["rate"] == 0
 
 
-def test_incomplete_pairs_are_refused():
+def test_incomplete_groups_are_refused():
     with pytest.raises(ValueError):
-        score({("direct", 0, 0): PASS})
+        score({("direct", 0, 0, 0): PASS})
 
 
 def test_wilson_matches_known_values():

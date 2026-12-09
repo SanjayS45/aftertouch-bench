@@ -1,7 +1,14 @@
-"""Deterministic generation of twin episodes."""
+"""Deterministic generation of 2x2 episode groups.
+
+A group crosses two histories with two instructions over one scene. Changing
+either one changes the correct answer, so a policy that ignores the history or
+the instruction cannot solve a whole group except by luck.
+"""
 import hashlib
 import json
 from dataclasses import asdict, dataclass
+from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
@@ -18,15 +25,51 @@ PAD_COLORS = {
 SUITES = ("control", "direct", "restraint", "order", "chain")
 HISTORY_SUITES = SUITES[1:]
 SPLITS = ("train", "test")
-PAIRS_PER_SUITE = 20
+GROUPS_PER_SUITE = 20
+TEMPLATES = Path(__file__).parent / "templates.json"
+
+
+def contaminated(visits, pad):
+    """Items that should be binned after these (item, pad) visits."""
+    dirty = spread([(f"item{i}", f"pad{p}") for i, p in visits], f"pad{pad}")
+    return tuple(i for i in range(N_ITEMS) if f"item{i}" in dirty)
+
+
+# Three wrong ways to answer. Suites are built so that each of them fails.
+
+
+def direct_only(visits, pad):
+    """Never follows contamination past the first item."""
+    return tuple(sorted({i for i, p in visits if p == pad}))
+
+
+def order_blind(visits, pad):
+    """Knows which things touched, but not when."""
+    items, pads = set(), {pad}
+    for _ in visits:
+        items |= {i for i, p in visits if p in pads}
+        pads |= {p for i, p in visits if i in items}
+    return tuple(sorted(items))
+
+
+def one_hop(visits, pad):
+    """Follows contamination through one further pad, then stops."""
+    hops = {("pad", pad): 0}
+    for i, p in visits:
+        a, b = ("item", i), ("pad", p)
+        best = min(hops.get(a, 99), hops.get(b, 99)) + 1
+        hops[a], hops[b] = min(hops.get(a, 99), best), min(hops.get(b, 99), best)
+    # pad -> item -> pad -> item is three touches.
+    return tuple(i for i in range(N_ITEMS) if hops.get(("item", i), 99) <= 3)
 
 
 @dataclass(frozen=True)
 class Episode:
     suite: str
     split: str
-    pair: int
-    twin: int
+    group: int
+    history: int  # which of the group's two histories
+    reveal: int  # which of the group's two instructions
     salt: str
     item_colors: tuple
     pad_colors: tuple
@@ -39,14 +82,17 @@ class Episode:
 
     @property
     def id(self):
-        return f"{self.split}/{self.suite}/{self.pair:03d}{'ab'[self.twin]}"
+        return f"{self.split}/{self.suite}/{self.group:03d}-{'ab'[self.history]}{self.reveal + 1}"
+
+    @property
+    def key(self):
+        return self.suite, self.group, self.history, self.reveal
 
     def intended_targets(self):
         """Items that should be binned if the history runs as scripted."""
         if self.suite == "control":
             return tuple(sorted(self.named))
-        dirty = spread([(f"item{i}", f"pad{p}") for i, p in self.visits], f"pad{self.bad_pad}")
-        return tuple(i for i in range(N_ITEMS) if f"item{i}" in dirty)
+        return contaminated(self.visits, self.bad_pad)
 
     def digest(self):
         return hashlib.sha256(json.dumps(asdict(self), sort_keys=True).encode()).hexdigest()
@@ -57,34 +103,35 @@ def _rng(*parts):
     return np.random.default_rng(int.from_bytes(seed[:8], "little"))
 
 
-def _histories(suite, rng):
-    """Two histories over the same objects, and the bad pad they share."""
-    i, j, k, spare = (int(x) for x in rng.permutation(N_ITEMS))
-    bad, q, r = (int(x) for x in rng.permutation(N_PADS))
+@lru_cache(maxsize=1)
+def _templates():
+    return json.loads(TEMPLATES.read_text())
+
+
+def _design(suite, rng):
+    """Two histories and the two pads that the group's instructions name."""
+    items = [int(x) for x in rng.permutation(N_ITEMS)]
+    pads = [int(x) for x in rng.permutation(N_PADS)]
     if suite == "direct":
-        a, b = [(i, bad), (j, q), (k, r)], [(j, bad), (i, q), (k, r)]
-        order = rng.permutation(3)
-        a, b = [a[n] for n in order], [b[n] for n in order]
+        histories = [(0, 0), (1, 1), (2, 2)], [(1, 0), (0, 1), (2, 2)]
+        named = [0, 1]
     elif suite in ("restraint", "control"):
-        a, b = [(i, q), (j, r), (k, q)], [(i, bad), (j, r), (k, q)]
-        order = rng.permutation(3)
-        a, b = [a[n] for n in order], [b[n] for n in order]
-        if suite == "control":
-            b = a
-    elif suite == "order":
-        a, b = [(i, bad), (i, q), (j, q)], [(j, q), (i, bad), (i, q)]
-        at = int(rng.integers(4))
-        a.insert(at, (spare, r))
-        b.insert(at, (spare, r))
-    elif suite == "chain":
-        a = [(i, bad), (i, q), (j, q), (j, r), (k, r)]
-        if rng.random() < 0.5:
-            b = [(k, r), (i, bad), (i, q), (j, q), (j, r)]
-        else:
-            b = [(j, q), (j, r), (i, bad), (i, q), (k, r)]
+        # Each history leaves one of the two named pads untouched.
+        histories = [(0, 0), (1, 2), (2, 2)], [(0, 1), (1, 2), (2, 2)]
+        named = [0, 1]
+    elif suite in ("order", "chain"):
+        options = _templates()[suite]
+        first, second, named = options[int(rng.integers(len(options)))]
+        histories = first, second
     else:
         raise ValueError(f"unknown suite {suite!r}")
-    return a, b, bad
+    if suite in ("direct", "restraint", "control"):
+        order = rng.permutation(3)
+        histories = [[h[n] for n in order] for h in histories]
+    # Shuffle the labels so that "a", "b", "1" and "2" say nothing about the answer.
+    histories = [histories[int(n)] for n in rng.permutation(2)]
+    named = [named[int(n)] for n in rng.permutation(2)]
+    return [tuple((items[i], pads[p]) for i, p in h) for h in histories], [pads[p] for p in named]
 
 
 def _names(items, colors):
@@ -92,11 +139,11 @@ def _names(items, colors):
     return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
 
 
-def make_pair(suite, pair, split="test", salt=""):
-    """Both twins of one pair. `salt` derives a private set for held-out scoring."""
+def make_group(suite, group, split="test", salt=""):
+    """The four episodes of one group. `salt` derives a private set for held-out scoring."""
     if split not in SPLITS:
         raise ValueError(f"unknown split {split!r}")
-    rng = _rng("aftertouch-v0.1", split, suite, pair, salt)
+    rng = _rng("aftertouch-v0.1", split, suite, group, salt)
     item_colors = tuple(str(c) for c in rng.permutation(list(ITEM_COLORS)))
     pad_colors = tuple(str(c) for c in rng.permutation(list(PAD_COLORS)))
     item_y = 0.14 * (rng.permutation(N_ITEMS) - 1.5) - 0.02
@@ -105,28 +152,26 @@ def make_pair(suite, pair, split="test", salt=""):
                     zip(item_y.tolist(), rng.uniform(-0.012, 0.012, (N_ITEMS, 2)).tolist()))
     pad_xy = tuple((round(0.58 + dx, 4), round(y + dy, 4)) for y, (dx, dy) in
                    zip(pad_y.tolist(), rng.uniform(-0.012, 0.012, (N_PADS, 2)).tolist()))
-    a, b, bad = _histories(suite, rng)
-    flip = bool(rng.random() < 0.5)  # so "a" and "b" say nothing about the answer
-    histories = (b, a) if flip else (a, b)
+    histories, bad = _design(suite, rng)
     if suite == "control":
-        size = 1 + pair % 3
+        size = 1 + group % 3
         order = [int(x) for x in rng.permutation(N_ITEMS)]
-        named = (tuple(sorted(order[:size])), tuple(sorted(order[-size:])))
+        named = [tuple(sorted(order[:size])), tuple(sorted(order[-size:]))]
         texts = [f"Put {_names(n, item_colors)} in the bin and leave the rest where they are."
                  for n in named]
     else:
-        named = ((), ())
+        named = [(), ()]
         texts = [
-            f"The {pad_colors[bad]} pad was contaminated from the start. Contamination spreads "
+            f"The {pad_colors[p]} pad was contaminated from the start. Contamination spreads "
             "when items touch pads or each other. Put every contaminated item in the bin "
-            "and leave the rest where they are."
-        ] * 2
+            "and leave the rest where they are." for p in bad
+        ]
     return tuple(
-        Episode(suite, split, pair, t, salt, item_colors, pad_colors, item_xy, pad_xy,
-                tuple(histories[t]), bad, named[t], texts[t])
-        for t in (0, 1)
+        Episode(suite, split, group, h, r, salt, item_colors, pad_colors, item_xy, pad_xy,
+                histories[h], bad[r], named[r], texts[r])
+        for h in (0, 1) for r in (0, 1)
     )
 
 
-def make_split(split="test", suites=SUITES, pairs=PAIRS_PER_SUITE, salt=""):
-    return [e for s in suites for p in range(pairs) for e in make_pair(s, p, split, salt)]
+def make_split(split="test", suites=SUITES, groups=GROUPS_PER_SUITE, salt=""):
+    return [e for s in suites for g in range(groups) for e in make_group(s, g, split, salt)]

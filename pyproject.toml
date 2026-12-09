@@ -22,4 +22,4 @@ aftertouch = "aftertouch.cli:main"
 include = ["aftertouch*"]
 
 [tool.setuptools.package-data]
-aftertouch = ["assets/**/*"]
+aftertouch = ["assets/**/*", "templates.json"]

@@ -6,9 +6,10 @@ score shows whether the benchmark detects that mistake.
 """
 import numpy as np
 
+from .episodes import contaminated, direct_only, one_hop, order_blind
 from .motion import Script, pick, place
 from .policy import Policy
-from .scene import BIN_CENTER, N_ITEMS
+from .scene import BIN_CENTER, N_ITEMS, N_PADS
 
 BIN_SLOTS = [BIN_CENTER + np.array(o) for o in
              ((-0.045, -0.05), (0.045, 0.05), (-0.045, 0.05), (0.045, -0.05))]
@@ -86,48 +87,40 @@ class Memoryless(StateScripted):
         return [i for i in range(N_ITEMS) if self.rng.random() < 0.5]
 
 
-class DirectOnly(StateScripted):
-    """Remembers contacts but never follows contamination past the first item."""
+class InstructionBlind(StateScripted):
+    """Perfect memory and reasoning, but guesses which pad the instruction named."""
 
-    name = "direct-contact-only"
+    name = "instruction-blind"
+
+    def choose(self, episode):
+        if episode.suite == "control":
+            return [i for i in range(N_ITEMS) if self.rng.random() < 0.5]
+        return contaminated(episode.visits, int(self.rng.integers(N_PADS)))
+
+
+class Shortcut(StateScripted):
+    """Understands the instruction but applies a wrong contamination rule."""
+
+    rule = None
 
     def choose(self, episode):
         if episode.suite == "control":
             return episode.named
-        return sorted({i for i, p in episode.visits if p == episode.bad_pad})
+        return type(self).rule(episode.visits, episode.bad_pad)
 
 
-class OrderBlind(StateScripted):
-    """Remembers which things touched, but not when."""
-
-    name = "order-blind"
-
-    def choose(self, episode):
-        if episode.suite == "control":
-            return episode.named
-        items, pads = set(), {episode.bad_pad}
-        for _ in episode.visits:
-            items |= {i for i, p in episode.visits if p in pads}
-            pads |= {p for i, p in episode.visits if i in items}
-        return sorted(items)
+class DirectOnly(Shortcut):
+    name, rule = "direct-contact-only", staticmethod(direct_only)
 
 
-class OneHop(StateScripted):
-    """Follows contamination through one intermediate pad and then stops."""
+class OrderBlind(Shortcut):
+    name, rule = "order-blind", staticmethod(order_blind)
 
-    name = "one-hop"
 
-    def choose(self, episode):
-        if episode.suite == "control":
-            return episode.named
-        hops = {f"p{episode.bad_pad}": 0}
-        for i, p in episode.visits:
-            a, b = f"i{i}", f"p{p}"
-            best = min(hops.get(a, 99), hops.get(b, 99)) + 1
-            hops[a], hops[b] = min(hops.get(a, 99), best), min(hops.get(b, 99), best)
-        # pad -> item -> pad -> item is three touches.
-        return [i for i in range(N_ITEMS) if hops.get(f"i{i}", 99) <= 3]
+class OneHop(Shortcut):
+    name, rule = "one-hop", staticmethod(one_hop)
 
 
 BASELINES = {p.name: p for p in (
-    Oracle, NoOp, RandomActions, BinEverything, Memoryless, DirectOnly, OrderBlind, OneHop)}
+    Oracle, NoOp, RandomActions, BinEverything, Memoryless, InstructionBlind,
+    DirectOnly, OrderBlind, OneHop)}

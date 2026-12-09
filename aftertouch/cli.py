@@ -9,7 +9,7 @@ from . import bundle
 from .baselines import BASELINES
 from .demos import export
 from .env import AfterTouchEnv
-from .episodes import PAIRS_PER_SUITE, SPLITS, SUITES, make_split
+from .episodes import GROUPS_PER_SUITE, SPLITS, SUITES, make_split
 from .pixels import PixelReference
 from .remote import RemotePolicy
 from .runner import run_episode
@@ -34,15 +34,15 @@ def cmd_run(args):
     # State-driven baselines ignore images, so skip rendering for them.
     env = AfterTouchEnv(render=not (policy.privileged or args.policy in ("noop", "random-actions")))
     rollouts = []
-    for ep in make_split(args.split, args.suites, args.pairs, args.salt):
+    for ep in make_split(args.split, args.suites, args.groups, args.salt):
         r = run_episode(env, policy, ep, args.seed)
         rollouts.append(r)
         if args.verbose:
             print(f"{ep.id}: {'pass' if r.grade.success else 'fail'}", flush=True)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        bundle.save(args.out, rollouts, policy, args.split, args.pairs, args.salt, args.seed, args.suites)
-    scored = score({(r.episode.suite, r.episode.pair, r.episode.twin): r.grade for r in rollouts})
+        bundle.save(args.out, rollouts, policy, args.split, args.groups, args.salt, args.seed, args.suites)
+    scored = score({r.episode.key: r.grade for r in rollouts})
     label = f"{policy.name} (reads simulator state)" if policy.privileged else policy.name
     print(to_markdown(label, scored))
 
@@ -62,7 +62,7 @@ def cmd_verify(args):
 def cmd_demos(args):
     env, out, n = AfterTouchEnv(), Path(args.out), 0
     out.mkdir(parents=True, exist_ok=True)
-    for ep in make_split("train", args.suites, args.pairs):
+    for ep in make_split("train", args.suites, args.groups):
         n += export(env, ep, out / (ep.id.replace("/", "_") + ".npz"))
     print(f"wrote {n} demonstrations to {out}")
 
@@ -71,9 +71,9 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="aftertouch")
     sub = p.add_subparsers(required=True)
 
-    def common(q, pairs):
+    def common(q, groups):
         q.add_argument("--suites", nargs="+", choices=SUITES, default=list(SUITES))
-        q.add_argument("--pairs", type=int, default=pairs, help="twin pairs per suite")
+        q.add_argument("--groups", type=int, default=groups, help="groups of four episodes per suite")
 
     run = sub.add_parser("run", help="evaluate a policy")
     which = run.add_mutually_exclusive_group(required=True)
@@ -85,7 +85,7 @@ def main(argv=None):
     run.add_argument("--seed", type=int, default=0)
     run.add_argument("--out", help="write a result bundle here (.npz)")
     run.add_argument("--verbose", action="store_true")
-    common(run, PAIRS_PER_SUITE)
+    common(run, GROUPS_PER_SUITE)
     run.set_defaults(func=cmd_run)
 
     ver = sub.add_parser("verify", help="replay a result bundle and recompute its score")

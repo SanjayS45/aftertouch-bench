@@ -11,7 +11,7 @@ import numpy as np
 
 from . import __version__
 from .env import REPAIR_STEPS, AfterTouchEnv
-from .episodes import PAIRS_PER_SUITE, SUITES, make_split
+from .episodes import GROUPS_PER_SUITE, SUITES, make_split
 from .scoring import score
 
 
@@ -33,11 +33,11 @@ class ActionReplay:
         return next(self.actions, None)
 
 
-def save(path, rollouts, policy, split, pairs, salt="", seed=0, suites=SUITES):
+def save(path, rollouts, policy, split, groups, salt="", seed=0, suites=SUITES):
     meta = {
         "format": 1, "aftertouch": __version__, "mujoco": mujoco.__version__,
         "policy": policy.name, "privileged": policy.privileged, "seed": seed,
-        "split": split, "pairs": pairs, "salt": salt, "suites": list(suites),
+        "split": split, "groups": groups, "salt": salt, "suites": list(suites),
         "episodes": {r.episode.id: {"digest": r.episode.digest(), **r.grade.to_dict()} for r in rollouts},
     }
     arrays = {r.episode.id: r.actions for r in rollouts}
@@ -59,9 +59,9 @@ def verify(path, env=None, progress=None):
     for key, mine in (("aftertouch", __version__), ("mujoco", mujoco.__version__)):
         if meta.get(key) != mine:
             problems.append(f"made with {key} {meta.get(key)}, this is {mine}")
-    if list(meta["suites"]) != list(SUITES) or meta["pairs"] != PAIRS_PER_SUITE:
-        problems.append("not a full run: some suites or pairs are missing")
-    episodes = make_split(meta["split"], meta["suites"], meta["pairs"], meta["salt"])
+    if list(meta["suites"]) != list(SUITES) or meta["groups"] != GROUPS_PER_SUITE:
+        problems.append("not a full run: some suites or groups are missing")
+    episodes = make_split(meta["split"], meta["suites"], meta["groups"], meta["salt"])
     extra = set(actions) - {e.id for e in episodes}
     if extra:
         problems.append(f"unexpected episodes: {sorted(extra)[:3]}")
@@ -81,7 +81,7 @@ def verify(path, env=None, progress=None):
         g = run_episode(env, ActionReplay(acts), ep).grade
         if claim is not None and {k: claim.get(k) for k in g.to_dict()} != g.to_dict():
             problems.append(f"{ep.id}: claimed result does not match the replay")
-        results[ep.suite, ep.pair, ep.twin] = g
+        results[ep.key] = g
         if progress:
             progress(ep, g)
     if own_env:
