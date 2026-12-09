@@ -7,3 +7,4 @@ dist/
 /runs/
 *.npz
 .DS_Store
+._*
