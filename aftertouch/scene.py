@@ -74,6 +74,10 @@ def _compiled():
     spec.visual.headlight.ambient = [0.38] * 3
     spec.visual.headlight.diffuse = [0.12] * 3
     spec.visual.headlight.specular = [0] * 3
+    # The real Franka controller compensates for the arm's own weight.
+    for body in spec.bodies:
+        if body.name != "world":
+            body.gravcomp = 1
     _add_static(spec)
 
     cam = spec.worldbody.add_camera(name="agentview", pos=CAMERA_POS, fovy=44)
